@@ -6,4 +6,26 @@ ISAM es una técnica de organización de archivos creada por IBM con la intenci�
 
 La implementación que se dió en este proyecto fue la de un ISAM con indice denso. Los indices densos tienen la particularidad de mantener una tupla de [key, dirección] por cada record de la data, de esta forma se puede acceder directamente a cualquier registro desde el indice. Esta implementación es bastante rápida, ya que las busquedas se realizan mediante un binary search. Sin embargo la cantidad de espacio que ocupa el indice en la memoria principal es bastante grande comparado con las demás implementaciones como en los casos de sparse y multilevel index.
 ## Extendible Hashing
+Se basa en 2 conceptos principales:
+- Directorios: Almacenan las direcciones/posiciones de los buckets. Se asigna un ID único a cada directorio.
+
+- Buckets: Almacenan la data
+
+El sistema trata a cada hash como un string de bits. Existe un "Global depth" que denota el numero de bits que son usados por la función de Hashing para categorizar los keys. El "Local Depth" es similar al global depth, pero es asociado a cada bucket en vez de al directorio. La mayor ventaja que tiene este método es que no necesita manejar páginas de overflow (a diferencia del hashing lineal), ya que este método puede duplicar el tamaño del directorio, lo cual duplica la cantidad de buckets.
+
+Para la implementación, se utilizaron 2 estructuras principales.
+```
+struct IndexInfo {
+  std::string m_fullName;
+  std::string m_name;
+  int m_localDepth;
+}
+struct Bucket {
+  int next;
+  int size;
+  char* key[BUCKET_SIZE];
+  long pos[BUCKET_SIZE];
+};
+```
+IndexInfo para manipular y generar la representación de los indices en binario y una estructura de Bucket para almacenar los keys.Se implementaron las funciones de lectura / escritura en disco utilizando la librería estándar de C++ `fstream`. Para la inserción, se implementaron las funcionalidades de "splitting" y "merge" de los buckets en caso fuese necesario. Cada Bucket se crea como un archivo en disco por separado y se mantiene un índice en ram (que es guardado en disco cuando la aplicación termina) utilizando un `std::map` para poder localizar las ubicaciones y nombres de cada índice en O(1).
 # Resultados
