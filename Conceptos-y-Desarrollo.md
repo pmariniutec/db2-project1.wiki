@@ -41,6 +41,9 @@ struct Bucket {
 ```
 IndexInfo para manipular y generar la representación de los indices en binario y una estructura de Bucket para almacenar los keys.Se implementaron las funciones de lectura / escritura en disco utilizando la librería estándar de C++ `fstream`. Para la inserción, se implementaron las funcionalidades de "splitting" y "merge" de los buckets en caso fuese necesario. Cada Bucket se crea como un archivo en disco por separado y se mantiene un índice en ram (que es guardado en disco cuando la aplicación termina) utilizando un `std::map` para poder localizar las ubicaciones y nombres de cada índice en O(1).
 
+# Transacciones
+Para simular las transacciones se utilizó `std::thread` para lanzar procesos de lectura y escritura (a través de alguna estrategia de organización de archivos) en paralelo. Utilizando un `std::mutex` se pudo realizar un lock en los archivos que estaban siendo escritos o leídos para luego ser escritos.
+
 # Resultados
 
 
