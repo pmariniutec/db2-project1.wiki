@@ -28,4 +28,11 @@ struct Bucket {
 };
 ```
 IndexInfo para manipular y generar la representación de los indices en binario y una estructura de Bucket para almacenar los keys.Se implementaron las funciones de lectura / escritura en disco utilizando la librería estándar de C++ `fstream`. Para la inserción, se implementaron las funcionalidades de "splitting" y "merge" de los buckets en caso fuese necesario. Cada Bucket se crea como un archivo en disco por separado y se mantiene un índice en ram (que es guardado en disco cuando la aplicación termina) utilizando un `std::map` para poder localizar las ubicaciones y nombres de cada índice en O(1).
+
 # Resultados
+
+
+# Conclusiones
+
+Como resultado final se obtuvo una aplicación capaz de manejar datos desde disco utilizando ISAM y Extendible Hashing como estrategias de organización de archivos. Se tiene también una aplicación con interfaz gráfica para poder visualizar y manipular los datos con una interfaz amigable para el usuario a través de las ténicas de organización de archivos mencionadas previamente.
+La mayor dificultad se presento en poder implementar las estrategias de organización en memoria secundaria, puesto que es un concepto no tan trabajado anteriormente y existen algunos cambios en la lógica que debe trabajarse para que funcione correctamente. Las pruebas se ejecutaron satisfactoriamente y se pudieron comparar los tiempos de ejecución de ambas estrategias.
