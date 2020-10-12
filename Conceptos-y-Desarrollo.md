@@ -35,4 +35,5 @@ IndexInfo para manipular y generar la representación de los indices en binario 
 # Conclusiones
 
 Como resultado final se obtuvo una aplicación capaz de manejar datos desde disco utilizando ISAM y Extendible Hashing como estrategias de organización de archivos. Se tiene también una aplicación con interfaz gráfica para poder visualizar y manipular los datos con una interfaz amigable para el usuario a través de las ténicas de organización de archivos mencionadas previamente.
+
 La mayor dificultad se presento en poder implementar las estrategias de organización en memoria secundaria, puesto que es un concepto no tan trabajado anteriormente y existen algunos cambios en la lógica que debe trabajarse para que funcione correctamente. Las pruebas se ejecutaron satisfactoriamente y se pudieron comparar los tiempos de ejecución de ambas estrategias.
