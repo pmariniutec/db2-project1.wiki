@@ -1,4 +1,4 @@
-Para el desarrollo del proyecto se utilizó el lenguaje de programación C++ y la librería [Qt](https://www.qt.io/) para la creación de interfaces. Las técnicas de organización que se implementaron fueron Indexed Sequential Access Method (ISAM) y Extendible Hashing, a continuación se explicarán los conceptos de estas y como fueron desarrolladas.
+Para el desarrollo del proyecto se utilizó el lenguaje de programación C++ y la librería [Qt](https://www.qt.io/) para la creación de interfaces. Las técnicas de organización que se implementaron fueron Indexed Sequential Access Method (ISAM) y B+ Tree, a continuación se explicarán los conceptos de estas y como fueron desarrolladas.
 
 # Ténicas aplicadas
 ## Indexed Sequential Access Method (ISAM)
@@ -41,7 +41,7 @@ Para simular las transacciones se utilizó `std::thread` para lanzar procesos de
 
 # Resultados
 
-Como resultado final se obtuvo una aplicación capaz de manejar datos desde disco utilizando ISAM y Extendible Hashing como estrategias de organización de archivos.
+Como resultado final se obtuvo una aplicación capaz de manejar datos desde disco utilizando ISAM y B+ Tree como estrategias de organización de archivos.
 
 Se creo una aplicación con interfaz gráfica para poder visualizar y manipular los datos con una interfaz amigable para el usuario a través de las técnicas de organización de archivos mencionadas previamente.
 
