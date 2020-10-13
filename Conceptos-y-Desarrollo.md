@@ -17,29 +17,24 @@ La funcionalidad de remover registros en ISAM se basa en desenlazar el record de
 ### Search
 La busqueda de records es bastante simplificada en ISAM debido al uso del indice. Primero se realiza una busqueda binaria en la estructura del indice, en el contexto de este proyecto vendría a ser un map. Si se encuentra la key del record en el indice tan solo habría que leer el valor que almacena la tupla identificada e ir directamente a esa posición dentro del archivo de datos para leer el registro que se requiere. En caso no se encuentre el elemento dentro del indice la función debería retornar una exepción como `throw std::invalid_argument( "Key value is not found" );`.
 
-## Extendible Hashing
-Se basa en 2 conceptos principales:
-- Directorios: Almacenan las direcciones/posiciones de los buckets. Se asigna un ID único a cada directorio.
+## B+ Tree
+Es una extension de los B-Tree que permite insertion, eliminacion y busqueda más eficientes. En un B-tree los Keys y records pueden ser guardados tanto en nodos internos como nodos hoja, mientras que en un B+ Tree, los records solo pueden ser almacenados en nodos hoja y los nodos internos solo almacenan keys. Los nodos hoja son conectados con la misma estructura que una Linked list.
 
-- Buckets: Almacenan la data
+For the implementation we connect the key stored in the B+ Tree with the page-id (position) in the record file. This way we can search for a target key in the index and get the position where the record is stored in the binary file. This implementation uses an iterator class and a PageManager class to read and write on the binary files. It allows for insertion, deletion (using a key) and searching by key or by a range of keys (using iterators).
 
-El sistema trata a cada hash como un string de bits. Existe un "Global depth" que denota el numero de bits que son usados por la función de Hashing para categorizar los keys. El "Local Depth" es similar al global depth, pero es asociado a cada bucket en vez de al directorio. La mayor ventaja que tiene este método es que no necesita manejar páginas de overflow (a diferencia del hashing lineal), ya que este método puede duplicar el tamaño del directorio, lo cual duplica la cantidad de buckets.
+### Funciones Principales
 
-Para la implementación, se utilizaron 2 estructuras principales.
-```
-struct IndexInfo {
-  std::string m_fullName;
-  std::string m_name;
-  int m_localDepth;
-}
-struct Bucket {
-  int next;
-  int size;
-  char* key[BUCKET_SIZE];
-  long pos[BUCKET_SIZE];
-};
-```
-IndexInfo para manipular y generar la representación de los indices en binario y una estructura de Bucket para almacenar los keys.Se implementaron las funciones de lectura / escritura en disco utilizando la librería estándar de C++ `fstream`. Para la inserción, se implementaron las funcionalidades de "splitting" y "merge" de los buckets en caso fuese necesario. Cada Bucket se crea como un archivo en disco por separado y se mantiene un índice en ram (que es guardado en disco cuando la aplicación termina) utilizando un `std::map` para poder localizar las ubicaciones y nombres de cada índice en O(1).
+### Insert
+Se crea un nuevo nodo hoja y se mueven la mitad de los elementos del nodo al nuevo nodo. Se inserta el key más pequeño del nuevo nodo hoja en el padre. Si el padre está lleno, se realiza un split. Se agrega el key del medio al nodo padre. Se repite esta acción hasta que se encuentre un padre que no necesite split. Si se hace un split en el root del árbol, se crea un nuevo root que tiene solo 1 key y 2 punteros.
+
+### Delete
+Se realiza una búsqueda para encontrar el Key que se quiere eliminar. Luego existen 3 posibles casos:
+1) Hay más del mínimo numero de keys en el nodo: se elimina el key simplemente.
+2) La key está presente en los nodos internos también. Estas también deben ser borradas, teniendo en cuenta si existe el número mínimo de keys en el nodo que se esta modificando.
+3) Se reduce en 1 la altura del árbol y se reordenan los nodos.
+
+### Search
+Se realiza un binary search en los records del nodo actual. Si se encuentra el key, se retorna. Si el nodo actual es un nodo hoja y no se encontró el key, se retorna nulo. En el caso contrario, se repite el mismo proceso para el siguiente branch del árbol.
 
 # Simulación de transacciones
 Para simular las transacciones se utilizó `std::thread` para lanzar procesos de lectura y escritura (a través de alguna estrategia de organización de archivos) en paralelo. Utilizando un `std::mutex` se pudo realizar un lock en los archivos que estaban siendo escritos o leídos para luego ser escritos.
