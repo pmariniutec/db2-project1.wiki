@@ -46,6 +46,9 @@ Para simular las transacciones se utilizó `std::thread` para lanzar procesos de
 
 # Resultados
 
+![GUI Application](./gui.png)
+![GUI Application Add](./gui_add.png)
+
 
 # Conclusiones
 
