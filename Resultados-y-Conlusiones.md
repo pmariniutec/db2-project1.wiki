@@ -9,7 +9,11 @@ Se creo una aplicación con interfaz gráfica para poder visualizar y manipular 
 ![GUI Application Add](./gui_add.png)
 
 ## Comparaciones
-
+Los resultados fueron como los descritos en la sección de resultados esperados. ISAM tiene mejores resultados, sin embargo se sabe que para una tabla con datos no estáticos como los que se utilizaron en el proyecto, la estructura B+ Tree debería tener mejores resultados.
+![cuadro comparativo de isam](./isamframe.png)
+![grafica de cuadro isam](./isamgraf.png)
+![grafica de cuadro btree](./btreegraf.png)
+![cuadro comparativo de btree](./btreeframe.png)
 
 
 # Conclusiones
